@@ -1,26 +1,56 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import { RESUME_URL } from "@/lib/links";
 
-function Hero() {
+const PROOF = [
+  { value: "5 products", text: "led across supply chain, manufacturing and AI" },
+  { value: "270 test cases", text: "validated across 18 modules of the supply chain platform" },
+  { value: "90–100%", text: "sprint velocity accuracy at Satu Dental" },
+];
+
+export function Hero() {
   return (
-    <header className="bg-white p-8 mt-20">
-      <div className="container mx-auto grid min-h-[60vh] w-full grid-cols-1 gap-10 lg:grid-cols-2 items-center">
-        <div className="lg:row-auto">
-          <h1 className="mb-4 text-3xl lg:text-5xl font-bold text-blue-gray-900 leading-tight">
-            Welcome to my Portfolio!
+    <header className="pt-24 lg:pt-28">
+      <div className="px-6 lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
+        <div className="self-center py-6 lg:col-span-7 lg:py-16">
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
+            I research how work gets done, then make it digital.
           </h1>
-          <p className="mb-4 text-gray-500 md:pr-16 xl:pr-28">
-            I am Arif Hidayat, an Informatics student at the Faculty of Computer Science with a strong interest in IT, particularly in Product Development, Software QA, and Product Improvement. I have experience in Development, Product, and QA, ensuring high-quality software through testing, debugging, and optimization. Passionate about enhancing product performance and user experience, I thrive in improving workflows and ensuring efficient software development. With a keen eye for detail and a problem-solving mindset, I am eager to grow, learn, and contribute to the tech industry by developing and refining high-quality digital products.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">
+            I&apos;m Arif Hidayat, Product Manager at PT Kalbe Farma. I lead{" "}
+            <span className="font-semibold text-ink">research and digitalization</span>:
+            finding the right solution for each business problem, then turning
+            manual work into digital products.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/case-studies/oneplan" className="btn">
+              Read the case study
+            </Link>
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link">
+              View resume
+            </a>
+          </div>
         </div>
         <Image
-          width={1024}
-          height={1024}
-          alt="Profile picture of Arif Hidayat"
-          src="/image/profile.jpg"
-          className="h-[36rem] w-full rounded-xl object-cover shadow-2xl"
+          width={419}
+          height={673}
+          priority
+          alt="Arif Hidayat"
+          src="/image/profile-cutout.webp"
+          className="h-96 w-auto self-end justify-self-center lg:col-span-5 lg:h-[34rem] lg:justify-self-end"
         />
+      </div>
+      </div>
+      <div className="bg-deep px-6 text-white lg:px-8">
+        <dl className="mx-auto grid max-w-6xl gap-8 py-12 md:grid-cols-3">
+          {PROOF.map((item) => (
+            <div key={item.value} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 max-w-[17rem] text-paper">{item.text}</dt>
+              <dd className="text-3xl font-bold tracking-tight text-sky">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </header>
   );

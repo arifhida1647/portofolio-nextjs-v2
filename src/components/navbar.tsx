@@ -1,102 +1,51 @@
 import React from "react";
-import {
-  RectangleStackIcon,
-  UserCircleIcon,
-  CommandLineIcon,
-  Bars3Icon,
-  XMarkIcon,
-} from "@heroicons/react/24/solid";
+import Link from "next/link";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
+import { RESUME_URL } from "@/lib/links";
 
 const NAV_MENU = [
-  {
-    name: "Resume",
-    icon: RectangleStackIcon,
-    href: "https://drive.google.com/file/d/13XQkO_8KJ4bBoNLHi-IQItAceWjzBFdo/view?usp=drive_link"
-  },
-  {
-    name: "LinkedIn",
-    icon: UserCircleIcon,
-    href: "https://www.linkedin.com/in/arif-hidayat-332825184/",
-  },
-  {
-    name: "Github",
-    icon: CommandLineIcon,
-    href: "https://github.com/arifhida1647",
-  },
+  { name: "Work", href: "/#work" },
+  { name: "Experience", href: "/#experience" },
+  { name: "Contact", href: "/#contact" },
+  { name: "Resume", href: RESUME_URL, external: true },
 ];
-
-interface NavItemProps {
-  children: React.ReactNode;
-  href?: string;
-}
-
-function NavItem({ children, href }: NavItemProps) {
-  return (
-    <li>
-      <a
-        href={href || "#"}
-        target={href ? "_blank" : "_self"}
-        className="flex items-center gap-2 text-gray-900 font-medium hover:text-gray-700"
-      >
-        {children}
-      </a>
-    </li>
-  );
-}
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
 
-  const handleOpen = () => setOpen((cur) => !cur);
-
-  React.useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 960) {
-        setOpen(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const items = NAV_MENU.map(({ name, href, external }) => (
+    <li key={name}>
+      <Link
+        href={href}
+        prefetch={external ? false : undefined}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        onClick={() => setOpen(false)}
+        className="block py-2 font-medium text-ink/75 hover:text-ink"
+      >
+        {name}
+      </Link>
+    </li>
+  ));
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b bg-white shadow-md">
-      <div className="container mx-auto flex items-center justify-between p-4">
-        <div className="text-lg font-bold text-blue-gray-900">
+    <nav className="fixed top-0 z-50 w-full border-b border-ink/10 bg-white px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between py-3">
+        <Link href="/" className="text-lg font-bold text-ink">
           Arif Hidayat
-        </div>
-        <ul className="hidden lg:flex lg:items-center lg:gap-8">
-          {NAV_MENU.map(({ name, icon: Icon, href }) => (
-            <NavItem key={name} href={href}>
-              <Icon className="h-5 w-5" />
-              {name}
-            </NavItem>
-          ))}
-        </ul>
+        </Link>
+        <ul className="hidden items-center gap-8 lg:flex">{items}</ul>
         <button
-          onClick={handleOpen}
-          className="lg:hidden flex items-center p-2 text-gray-700"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((cur) => !cur)}
+          className="p-2 text-ink lg:hidden"
         >
-          {open ? (
-            <XMarkIcon className="h-6 w-6" />
-          ) : (
-            <Bars3Icon className="h-6 w-6" />
-          )}
+          {open ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
         </button>
       </div>
-      {open && (
-        <div className="lg:hidden border-t border-gray-200 bg-white px-2 pt-4">
-          <ul className="flex flex-col gap-4">
-            {NAV_MENU.map(({ name, icon: Icon, href }) => (
-              <NavItem key={name} href={href}>
-                <Icon className="h-5 w-5" />
-                {name}
-              </NavItem>
-            ))}
-          </ul>
-        </div>
-      )}
+      {open && <ul className="border-t border-ink/10 py-3 lg:hidden">{items}</ul>}
     </nav>
   );
 }
