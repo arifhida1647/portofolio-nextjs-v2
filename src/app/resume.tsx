@@ -96,9 +96,11 @@ export function Resume() {
           </div>
         </li>
       </ul>
-      <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link mt-8 inline-block">
-        View full resume
-      </a>
+      {RESUME_URL && (
+        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link mt-8 inline-block">
+          View full resume
+        </a>
+      )}
     </Section>
   );
 }

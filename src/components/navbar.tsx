@@ -3,11 +3,11 @@ import Link from "next/link";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import { RESUME_URL } from "@/lib/links";
 
-const NAV_MENU = [
+const NAV_MENU: { name: string; href: string; external?: boolean }[] = [
   { name: "Work", href: "/#work" },
   { name: "Experience", href: "/#experience" },
   { name: "Contact", href: "/#contact" },
-  { name: "Resume", href: RESUME_URL, external: true },
+  ...(RESUME_URL ? [{ name: "Resume", href: RESUME_URL, external: true }] : []),
 ];
 
 export function Navbar() {
