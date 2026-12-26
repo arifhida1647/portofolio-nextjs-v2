@@ -1,3 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { @apply outline outline-2 outline-offset-4 outline-teal; }
+  ::selection { @apply bg-sky text-ink; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-block rounded-full bg-deep px-6 py-3 font-semibold text-white transition-colors hover:bg-teal; }
+  .link { @apply font-semibold text-teal underline decoration-teal/40 underline-offset-4 transition-colors hover:decoration-teal; }
+  .title { @apply text-3xl font-bold leading-tight tracking-tight lg:text-4xl; }
+}

@@ -1,19 +1,18 @@
-/* eslint-disable @next/next/next-script-for-ga */
 import "./globals.css";
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
-import { Layout, FixedPlugin } from "@/components";
+import localFont from "next/font/local";
+import { Layout } from "@/components";
 
-const roboto = Roboto({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "900"],
+const jakarta = localFont({
+  src: "../fonts/plus-jakarta-sans-latin.woff2",
+  weight: "400 700",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio Arif Hidayat Page",
+  title: "Arif Hidayat | Product Manager",
   description:
-    "",
+    "Product manager for pharmaceutical and healthcare systems, working across supply chain, manufacturing and applied AI at Kalbe.",
 };
 
 export default function RootLayout({
@@ -24,17 +23,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script
-          defer
-          data-site="YOUR_DOMAIN_HERE"
-          src="https://api.nepcha.com/js/nepcha-analytics.js"
-        ></script>
         <link rel="shortcut icon" href="/favicon.png" type="image/png" />
       </head>
-      <body className={roboto.className}>
+      <body className={jakarta.className}>
         <Layout>
           {children}
-          <FixedPlugin />
         </Layout>
       </body>
     </html>

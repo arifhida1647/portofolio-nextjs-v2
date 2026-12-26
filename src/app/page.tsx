@@ -1,28 +1,27 @@
-// components
 import { Navbar, Footer } from "@/components";
-
-// sections
 import Hero from "./hero";
-import Clients from "./clients";
+import CaseStudies from "./case-studies";
+import Products from "./products";
 import Skills from "./skills";
-import Projects from "./projects";
+import WithAI from "./with-ai";
 import Resume from "./resume";
-import PopularClients from "./popular-clients";
-import ContactForm from "./contact-form";
-import Article from "./article";
+import Projects from "./projects";
+import Contact from "./contact";
 
 export default function Portfolio() {
   return (
     <>
       <Navbar />
       <Hero />
-      <Clients />
-      <Skills />
-      <Projects />
-      <PopularClients />
-      <Resume />
-      <Article />
-      <ContactForm />
+      <main>
+        <CaseStudies />
+        <Products />
+        <Skills />
+        <WithAI />
+        <Resume />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
     </>
   );
