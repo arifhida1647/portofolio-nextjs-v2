@@ -27,9 +27,11 @@ export function Hero() {
             <Link href="/case-studies/oneplan" className="btn">
               Read the case study
             </Link>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link">
-              View resume
-            </a>
+            {RESUME_URL && (
+              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link">
+                View resume
+              </a>
+            )}
           </div>
         </div>
         <Image
